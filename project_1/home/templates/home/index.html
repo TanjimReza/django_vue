@@ -1,0 +1,107 @@
+{% extends 'home/base.html' %}
+
+{% block title %}Django + Vue Integration Demo{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">Django + Vue.js Integration</h1>
+        <p class="text-gray-600 text-lg">Two approaches to integrate Vue with Django - NO REST API, NO fetch calls</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+        <!-- Variant 1 Card -->
+        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+            <div class="text-blue-500 text-4xl mb-4">1</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">Django Forms + Vue UI</h2>
+            <p class="text-gray-600 mb-4">
+                Traditional approach where Django handles all data rendering and form processing.
+                Vue only manages UI state like modals and form validation.
+            </p>
+
+            <div class="bg-gray-50 rounded p-4 mb-4">
+                <h3 class="font-semibold text-gray-700 mb-2">How it works:</h3>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>&#8226; Django renders tasks with <code class="bg-gray-200 px-1 rounded">{% verbatim %}{% for task in tasks %}{% endverbatim %}</code></li>
+                    <li>&#8226; Vue controls modal show/hide state</li>
+                    <li>&#8226; Form submits via traditional POST</li>
+                    <li>&#8226; Page reloads after every action</li>
+                </ul>
+            </div>
+
+            <a href="{% url 'home:v1_list' %}"
+               class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                View Variant 1
+            </a>
+        </div>
+
+        <!-- Variant 2 Card -->
+        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+            <div class="text-green-500 text-4xl mb-4">2</div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">Server-Rendered + Vue Reactivity</h2>
+            <p class="text-gray-600 mb-4">
+                Django passes data as JSON, Vue hydrates it for reactive filtering and sorting.
+                CRUD still uses form POST, but filtering is instant (no page reload).
+            </p>
+
+            <div class="bg-gray-50 rounded p-4 mb-4">
+                <h3 class="font-semibold text-gray-700 mb-2">How it works:</h3>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>&#8226; Django passes <code class="bg-gray-200 px-1 rounded">{% verbatim %}{{ tasks_json|safe }}{% endverbatim %}</code></li>
+                    <li>&#8226; Vue hydrates JSON into reactive state</li>
+                    <li>&#8226; Client-side filtering (instant, no reload)</li>
+                    <li>&#8226; CRUD still uses form POST</li>
+                </ul>
+            </div>
+
+            <a href="{% url 'home:v2_list' %}"
+               class="inline-block bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg transition-colors">
+                View Variant 2
+            </a>
+        </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="mt-12 bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">Comparison</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="border-b">
+                        <th class="py-3 px-4">Aspect</th>
+                        <th class="py-3 px-4 text-blue-600">Variant 1</th>
+                        <th class="py-3 px-4 text-green-600">Variant 2</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-600">
+                    <tr class="border-b">
+                        <td class="py-3 px-4 font-medium">Data Rendering</td>
+                        <td class="py-3 px-4">Django <code class="bg-gray-100 px-1 rounded">{% verbatim %}{% for %}{% endverbatim %}</code></td>
+                        <td class="py-3 px-4">Vue <code class="bg-gray-100 px-1 rounded">v-for</code></td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 px-4 font-medium">Filtering</td>
+                        <td class="py-3 px-4">Server-side (page reload)</td>
+                        <td class="py-3 px-4">Client-side (instant)</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 px-4 font-medium">CRUD Operations</td>
+                        <td class="py-3 px-4">Form POST + redirect</td>
+                        <td class="py-3 px-4">Form POST + redirect</td>
+                    </tr>
+                    <tr class="border-b">
+                        <td class="py-3 px-4 font-medium">Vue's Role</td>
+                        <td class="py-3 px-4">UI state only</td>
+                        <td class="py-3 px-4">UI state + data rendering</td>
+                    </tr>
+                    <tr>
+                        <td class="py-3 px-4 font-medium">JavaScript Complexity</td>
+                        <td class="py-3 px-4">Minimal</td>
+                        <td class="py-3 px-4">Moderate</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

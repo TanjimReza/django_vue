@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #1b1f23;
+}
+
+.container {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 20px 48px;
+}
+
+h1 {
+  margin-bottom: 8px;
+}
+
+a {
+  color: #275efe;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.nav {
+  margin-bottom: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e1e4e8;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(10, 20, 30, 0.06);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #d7dce2;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #275efe;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.ghost {
+  background: #eef2ff;
+  color: #2b3a67;
+}
+
+button.danger {
+  background: #ef4444;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eef0f4;
+  gap: 12px;
+}
+
+.task-list li:last-child {
+  border-bottom: none;
+}
+
+.task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.muted {
+  color: #667085;
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.error {
+  margin-top: 12px;
+  color: #b42318;
+}
+
+.link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+.link-list li {
+  margin-bottom: 8px;
+}
+
+.hidden {
+  display: none;
+}

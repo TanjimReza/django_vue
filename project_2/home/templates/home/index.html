@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Django + Vue CDN Demo</title>
+    <link rel="stylesheet" href="{% static 'home/styles.css' %}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Django + Vue (CDN) Demos</h1>
+      <p class="muted">
+        Django renders the page and handles form posts. Vue enhances the UI.
+      </p>
+      <div class="card">
+        <ul class="link-list">
+          <li>
+            <a href="{% url 'home:inline_demo' %}">Inline Vue demo</a>
+            <span class="muted">(template + script together)</span>
+          </li>
+          <li>
+            <a href="{% url 'home:separate_demo' %}">Separate Vue demo</a>
+            <span class="muted">(template + app.js module)</span>
+          </li>
+        </ul>
+        <p class="muted small">
+          Both demos use server-rendered context with regular POST redirects (no REST API).
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

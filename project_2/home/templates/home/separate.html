@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Separate Vue Demo</title>
+    <link rel="stylesheet" href="{% static 'home/styles.css' %}" />
+  </head>
+  <body>
+    <main class="container">
+      <nav class="nav">
+        <a href="{% url 'home:index' %}">← Back to index</a>
+      </nav>
+      <h1>Separate Vue Demo</h1>
+      <p class="muted">{{ welcome_message }}</p>
+      <p class="muted small">Server task count: {{ task_count }}</p>
+      <div id="task-app" class="card">
+        {% verbatim %}
+        <p class="muted">Vue ES module build in <code>app.js</code>.</p>
+        <form class="row" @submit.prevent="createTask">
+          <input
+            v-model.trim="newTitle"
+            type="text"
+            placeholder="Add a task"
+            aria-label="Task title"
+          />
+          <button type="submit">Add</button>
+        </form>
+        <p v-if="error" class="error">{{ error }}</p>
+        <p v-if="!tasks.length" class="muted">No tasks yet.</p>
+        <ul v-else class="task-list">
+          <li v-for="task in tasks" :key="task.id">
+            <label>
+              <input type="checkbox" v-model="task.is_done" @change="toggleTask(task)" />
+              <span :class="{ done: task.is_done }">{{ task.title }}</span>
+            </label>
+            <div class="actions">
+              <button type="button" class="ghost" @click="editTask(task)">Edit</button>
+              <button type="button" class="danger" @click="deleteTask(task)">Delete</button>
+            </div>
+          </li>
+        </ul>
+        {% endverbatim %}
+        <form ref="actionForm" method="post" class="hidden">
+          {% csrf_token %}
+          <input type="hidden" name="action" :value="action" />
+          <input type="hidden" name="task_id" :value="actionTaskId" />
+          <input type="hidden" name="title" :value="actionTitle" />
+          <input type="hidden" name="is_done" :value="actionIsDone" />
+        </form>
+      </div>
+    </main>
+
+    {{ tasks_json|json_script:"initial-tasks" }}
+    <script type="module" src="{% static 'home/app.js' %}"></script>
+  </body>
+</html>
